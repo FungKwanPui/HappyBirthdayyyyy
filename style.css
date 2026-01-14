@@ -1,0 +1,7 @@
+.right-instructions {
+    display: none;
+    position: absolute;
+    right: 0;
+    font-family: 'Architects Daughter';
+    color: #5a3c4b;
+}

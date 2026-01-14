@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../card"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "homepage"
+	}
+}

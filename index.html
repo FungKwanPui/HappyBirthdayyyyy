@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>birthday Interactive Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Delius&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Delius&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            background: #f9c7e3;
+            overflow: hidden;
+        }
+
+        .button-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            /* 🛠️ 調整: 將 280px 減少 10px 變為 270px，使按鈕向上移動 */
+            transform: translate(-50%, calc(-50% + 270px));
+            z-index: 1000;
+        }
+
+        /* 🛠️ 新增/修改的按鈕樣式開始 */
+        .button-container button {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            outline: none;
+            border: 0;
+            vertical-align: middle;
+            text-decoration: none;
+            font-family: 'Architects Daughter', cursive;
+            font-size: 15px;
+        }
+
+        button.learn-more {
+            font-weight: 600;
+            color: #5a3c4b;
+            text-transform: uppercase;
+            padding: 1.25em 2em;
+            background: #fff0f0;
+            border: 2px solid #b18597;
+            border-radius: 0.75em;
+            -webkit-transform-style: preserve-3d;
+            transform-style: preserve-3d;
+            -webkit-transition: background 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1);
+            transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1);
+        }
+
+        button.learn-more::before {
+            position: absolute;
+            content: '';
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #f9c4d2;
+            border-radius: inherit;
+            -webkit-box-shadow: 0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+            box-shadow: 0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+            -webkit-transform: translate3d(0, 0.75em, -1em);
+            transform: translate3d(0, 0.75em, -1em);
+            transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-box-shadow 150ms cubic-bezier(0, 0, 0.58, 1);
+        }
+
+        button.learn-more:hover {
+            background: #ffe9e9;
+            -webkit-transform: translate(0, 0.25em);
+            transform: translate(0, 0.25em);
+        }
+
+        button.learn-more:hover::before {
+            -webkit-box-shadow: 0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+            box-shadow: 0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+            -webkit-transform: translate3d(0, 0.5em, -1em);
+            transform: translate3d(0, 0.5em, -1em);
+        }
+
+        button.learn-more:active {
+            background: #ffe9e9;
+            -webkit-transform: translate(0em, 0.75em);
+            transform: translate(0em, 0.75em);
+        }
+
+        button.learn-more:active::before {
+            -webkit-box-shadow: 0 0 0 2px #b18597, 0 0 #ffe3e2;
+            box-shadow: 0 0 0 2px #b18597, 0 0 #ffe3e2;
+            -webkit-transform: translate3d(0, 0, -1em);
+            transform: translate3d(0, 0, -1em);
+        }
+
+        /* 🛠️ 新增/修改的按鈕樣式結束 */
+
+        .text-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            /* 🛠️ 調整: 將 250px 增加 10px 變為 260px，使文字向上移動 */
+            transform: translate(-50%, calc(-50% - 260px));
+            z-index: 999;
+            font-size: 32px;
+            font-weight: bold;
+            color: #5a3c4b;
+            text-align: center;
+            min-height: 50px;
+            pointer-events: none;
+            font-family: 'Architects Daughter', cursive;
+        }
+
+        .ribbon {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .right-instructions {
+            position: absolute;
+            right: 150px;
+            top: 50%;
+            transform: translateY(calc(-50% - 50px));
+            font-family: 'Architects Daughter', cursive;
+            color: #5a3c4b;
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        /* 🛠️ 新增: 雙箭頭按鈕樣式 */
+        .double-arrow-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #ff69b4;
+            border: none;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 1001;
+            opacity: 0;
+            transform: scale(0);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .double-arrow-btn.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .double-arrow-btn:hover {
+            background: #ff1493;
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        .double-arrow-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="right-instructions">&larr; click the toys</div>
+    <div class="text-container" id="textContainer"></div>
+    <div class="button-container">
+        <button class="learn-more" onclick="handleButtonClick()">click me</button>
+    </div>
+    <!-- 🛠️ 新增: 雙箭頭按鈕 -->
+    <button class="double-arrow-btn" id="doubleArrowBtn">⇨</button>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.5/build/spline-viewer.js"></script>
+
+    <spline-viewer id="sv" loading="eager"></spline-viewer>
+
+    <script>
+        const base = "https://prod.spline.design/XkrClRSjbM-XIvBh/scene.splinecode";
+        document.getElementById("sv").setAttribute("url", `${base}?v=${Date.now()}`);
+    </script>
+    <script>
+        function handleButtonClick() {
+            // 🛠️ 新增: 播放音檔
+            const audio = document.getElementById('keyboardSound');
+            audio.currentTime = 0; // 重置到開始
+            audio.play();
+
+            const textContainer = document.getElementById('textContainer');
+            const text = 'Happy Birthday My Baeee!';
+            let index = 0;
+
+            // Clear previous text
+            textContainer.textContent = '';
+
+            function typeCharacter() {
+                if (index < text.length) {
+                    textContainer.textContent += text[index];
+                    index++;
+                    setTimeout(typeCharacter, 100);
+                } else {
+                    // 🛠️ 新增: 文字完成後顯示雙箭頭按鈕
+                    const doubleArrowBtn = document.getElementById('doubleArrowBtn');
+                    doubleArrowBtn.classList.add('show');
+                    // 🌟 在這裡加入跳轉功能
+            doubleArrowBtn.onclick = function() {
+                window.location.href = 'https://FungKwanPui.github.io/card/card.html';
+            };
+                }
+            }
+
+            typeCharacter();
+        }
+
+        // Random color generator
+        function getRandomColor() {
+            const colors = [
+                '#fb6f92', '#ff8fab', '#ffb3c6', '#ffc2d1', '#ffe5ec', '#ff4d6d',
+                '#b3f0ff', '#d4f1f9', '#ffe5ec', '#fff0f5', '#fae6ff', '#e0f3ff'
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Create ribbon effect
+        function createRibbon(startX, startY, targetX, targetY) {
+            const ribbon = document.createElement('div');
+            ribbon.className = 'ribbon';
+
+            const color = getRandomColor();
+            ribbon.style.left = startX + 'px';
+            ribbon.style.top = startY + 'px';
+            ribbon.style.width = '10px';
+            ribbon.style.height = '40px';
+            ribbon.style.background = color;
+            ribbon.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+
+            document.body.appendChild(ribbon);
+
+            // Animation with scatter effect
+            let x = startX;
+            let y = startY;
+            // Add random scatter to target position
+            const scatterX = (Math.random() - 0.5) * 200;
+            const scatterY = (Math.random() - 0.5) * 200;
+            const finalTargetX = targetX + scatterX;
+            const finalTargetY = targetY + scatterY;
+
+            const dx = (finalTargetX - startX) / 150;
+            const dy = (finalTargetY - startY) / 150;
+            let frame = 0;
+
+            function animate() {
+                frame++;
+                x += dx;
+                y += dy;
+                ribbon.style.left = x + 'px';
+                ribbon.style.top = y + 'px';
+                ribbon.style.opacity = 1 - (frame / 150);
+
+                if (frame < 150) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ribbon.remove();
+                }
+            }
+
+            animate();
+        }
+
+        // Track mouse movement with throttling
+        let lastRibbonTime = 0;
+        const ribbonInterval = 30; // milliseconds between ribbon creation
+
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastRibbonTime < ribbonInterval) {
+                return; // Skip if too soon
+            }
+            lastRibbonTime = now;
+
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const mouseX = e.clientX;
+
+            // Left side movement
+            if (mouseX < windowWidth / 2) {
+                for (let i = 0; i < 5; i++) {
+                    createRibbon(
+                        0,
+                        windowHeight,
+                        windowWidth / 2,
+                        windowHeight / 2
+                    );
+                }
+            }
+            // Right side movement
+            if (mouseX > windowWidth / 2) {
+                for (let i = 0; i < 5; i++) {
+                    createRibbon(
+                        windowWidth,
+                        windowHeight,
+                        windowWidth / 2,
+                        windowHeight / 2
+                    );
+                }
+            }
+        });
+    </script>
+    <script>
+        // ... (現有的 handleButtonClick, getRandomColor, createRibbon, mousemove 程式碼不變) ...
+
+        // ==========================================================
+        // 🛠️ 新增 Click Spark 效果的純 JavaScript 邏輯
+        // ==========================================================
+
+        const SPARK_COLOR = '#fff';
+        const SPARK_SIZE = 10;
+        const SPARK_RADIUS = 15;
+        const SPARK_COUNT = 8;
+        const DURATION = 400; // 毫秒
+        const EXTRA_SCALE = 1.0;
+
+        let sparks = [];
+        let canvas, ctx;
+
+        // 模擬 React 元件中的 ease-out 函式
+        function easeOut(t) {
+            return t * (2 - t);
+        }
+
+        function setupSparkleCanvas() {
+            // 1. 創建全螢幕 Canvas 元素
+            canvas = document.createElement('canvas');
+            canvas.id = 'sparkleCanvas';
+            // 確保 Canvas 覆蓋整個視窗，且不阻擋其他元素的點擊 (pointer-events: none)
+            canvas.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            user-select: none;
+            pointer-events: none; 
+            z-index: 9999; /* 確保火花在最上層 */
+        `;
+            document.body.appendChild(canvas);
+
+            ctx = canvas.getContext('2d');
+
+            // 2. 處理尺寸調整
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas(); // 初始化畫布尺寸
+
+            // 3. 處理點擊事件 (在整個文件上觸發火花)
+            document.addEventListener('click', (e) => {
+                const x = e.clientX;
+                const y = e.clientY;
+
+                const now = performance.now();
+                const newSparks = Array.from({ length: SPARK_COUNT }, (_, i) => ({
+                    x,
+                    y,
+                    // 計算每個火花線條的發射角度
+                    angle: (2 * Math.PI * i) / SPARK_COUNT,
+                    startTime: now
+                }));
+                sparks.push(...newSparks);
+            });
+
+            // 4. 動畫迴圈
+            function animate(timestamp) {
+                // 清除上一幀的繪圖
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // 繪製並過濾掉已完成的火花
+                sparks = sparks.filter(spark => {
+                    const elapsed = timestamp - spark.startTime;
+                    if (elapsed >= DURATION) {
+                        return false; // 動畫結束，移除火花
+                    }
+
+                    const progress = elapsed / DURATION;
+                    const eased = easeOut(progress); // 套用 ease-out 曲線
+
+                    // 計算火花的位置和長度
+                    const distance = eased * SPARK_RADIUS * EXTRA_SCALE;
+                    const lineLength = SPARK_SIZE * (1 - eased); // 隨時間縮短
+
+                    const x1 = spark.x + distance * Math.cos(spark.angle);
+                    const y1 = spark.y + distance * Math.sin(spark.angle);
+                    const x2 = spark.x + (distance + lineLength) * Math.cos(spark.angle);
+                    const y2 = spark.y + (distance + lineLength) * Math.sin(spark.angle);
+
+                    // 繪製線條
+                    ctx.strokeStyle = SPARK_COLOR;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.stroke();
+
+                    return true; // 繼續下一幀動畫
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate); // 啟動動畫迴圈
+        }
+
+        // 當整個文件載入完成後，執行設置函式
+        document.addEventListener('DOMContentLoaded', setupSparkleCanvas);
+    </script>
+    <!-- 🛠️ 新增: 隱藏的音檔元素 -->
+    <audio id="keyboardSound" preload="auto">
+        <source src="keyboardtyping.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+</body>
+
+</html>
